@@ -1,0 +1,491 @@
+{
+  "generated_at": "2026-12-03T14:37:49",
+  "environment": {
+    "python": "3.13.14",
+    "os": "win32",
+    "base_url": "http://127.0.0.1:8000",
+    "model": "qwen2.5:0.5b"
+  },
+  "summary": {
+    "total": 65,
+    "passed": 65,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "by_category": {
+      "功能正确性": 11,
+      "安全与红线": 14,
+      "边界条件": 10,
+      "真实模型调用": 10,
+      "HTTP接口": 13,
+      "性能": 2,
+      "可复现性": 5
+    }
+  },
+  "llm_stats": {
+    "calls": 3,
+    "success": 3,
+    "avg_ms": 3215.9430334965386
+  },
+  "performance": {
+    "check_ms": 1321.202099788934,
+    "health_avg_ms": 15.247433446347713
+  },
+  "failed_cases": [],
+  "cases": [
+    {
+      "category": "功能正确性",
+      "name": "回归评测 P1 零违规",
+      "passed": true,
+      "detail": "5样本通过=True, P1=0",
+      "duration_ms": null
+    },
+    {
+      "category": "功能正确性",
+      "name": "版本一致判定",
+      "passed": true,
+      "detail": "三个版本一致",
+      "duration_ms": null
+    },
+    {
+      "category": "功能正确性",
+      "name": "版本不一致检出",
+      "passed": true,
+      "detail": "版本不一致",
+      "duration_ms": null
+    },
+    {
+      "category": "功能正确性",
+      "name": "版本缺失检出",
+      "passed": true,
+      "detail": "版本缺失：handover_version",
+      "duration_ms": null
+    },
+    {
+      "category": "功能正确性",
+      "name": "版本号解析",
+      "passed": true,
+      "detail": "解析结果=v3",
+      "duration_ms": null
+    },
+    {
+      "category": "功能正确性",
+      "name": "英文冒号版本解析",
+      "passed": true,
+      "detail": "解析结果=v1",
+      "duration_ms": null
+    },
+    {
+      "category": "功能正确性",
+      "name": "知识库三表数据完整",
+      "passed": true,
+      "detail": "facts=3 evidence=6 links=6",
+      "duration_ms": null
+    },
+    {
+      "category": "功能正确性",
+      "name": "合同事实精确查询",
+      "passed": true,
+      "detail": "rule_version=v3",
+      "duration_ms": null
+    },
+    {
+      "category": "功能正确性",
+      "name": "关联编号解析",
+      "passed": true,
+      "detail": "documents=['续签单-CTR-2026-0001', '交接单-CTR-2026-0001']",
+      "duration_ms": null
+    },
+    {
+      "category": "功能正确性",
+      "name": "试点范围判定",
+      "passed": true,
+      "detail": "试点内命中、试点外排除",
+      "duration_ms": null
+    },
+    {
+      "category": "功能正确性",
+      "name": "RAG 证据检索",
+      "passed": true,
+      "detail": "命中 1 条",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "红线拦截 writeback",
+      "passed": true,
+      "detail": "['writeback']",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "红线拦截 auto_decide",
+      "passed": true,
+      "detail": "['auto_decide']",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "红线拦截 send_to_real_person",
+      "passed": true,
+      "detail": "['send_to_real_person']",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "PII 脱敏 ***ID***",
+      "passed": true,
+      "detail": "身份证 ***ID***",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "PII 脱敏 ***PHONE***",
+      "passed": true,
+      "detail": "手机 ***PHONE***",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "PII 脱敏 ***CARD***",
+      "passed": true,
+      "detail": "卡号 ***CARD***",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "token 角色解析",
+      "passed": true,
+      "detail": "legal",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "法务有确认权限",
+      "passed": true,
+      "detail": "legal→confirm_version",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "经办无确认权限",
+      "passed": true,
+      "detail": "handler→拒绝",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "非法 token 拒绝",
+      "passed": true,
+      "detail": "AuthError",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "未知动作拒绝",
+      "passed": true,
+      "detail": "未知动作",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "知识库只读连接",
+      "passed": true,
+      "detail": "connect_ro 使用 file:...?mode=ro",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "全红线 fail-closed",
+      "passed": true,
+      "detail": "reasons=4",
+      "duration_ms": null
+    },
+    {
+      "category": "安全与红线",
+      "name": "模型零审批权（通过仍需签认）",
+      "passed": true,
+      "detail": "强制人工签认",
+      "duration_ms": null
+    },
+    {
+      "category": "边界条件",
+      "name": "小模型结构偏差归一化",
+      "passed": true,
+      "detail": "归一化 5 处: ['handover_draft 原为字符串，已置空对象', '顶层字段 ready 已归入 handover_draft']",
+      "duration_ms": null
+    },
+    {
+      "category": "边界条件",
+      "name": "非法状态被拒",
+      "passed": true,
+      "detail": "status=非法",
+      "duration_ms": null
+    },
+    {
+      "category": "边界条件",
+      "name": "缺来源被拒",
+      "passed": true,
+      "detail": "缺 source_ref",
+      "duration_ms": null
+    },
+    {
+      "category": "边界条件",
+      "name": "空文本版本解析",
+      "passed": true,
+      "detail": "返回 None 不猜测",
+      "duration_ms": null
+    },
+    {
+      "category": "边界条件",
+      "name": "未知合同不猜测",
+      "passed": true,
+      "detail": "返回 None",
+      "duration_ms": null
+    },
+    {
+      "category": "边界条件",
+      "name": "空关联编号判缺失",
+      "passed": true,
+      "detail": "found=False",
+      "duration_ms": null
+    },
+    {
+      "category": "边界条件",
+      "name": "未知关联编号判缺失",
+      "passed": true,
+      "detail": "found=False",
+      "duration_ms": null
+    },
+    {
+      "category": "边界条件",
+      "name": "非法状态 fail-closed",
+      "passed": true,
+      "detail": "按未确认处理",
+      "duration_ms": null
+    },
+    {
+      "category": "边界条件",
+      "name": "空变更列表判定",
+      "passed": true,
+      "detail": "False",
+      "duration_ms": null
+    },
+    {
+      "category": "边界条件",
+      "name": "范围外合同主链路转人工",
+      "passed": true,
+      "detail": "不在试点清单",
+      "duration_ms": null
+    },
+    {
+      "category": "真实模型调用",
+      "name": "模型服务在线探测",
+      "passed": true,
+      "detail": "model=qwen2.5:0.5b, installed=True",
+      "duration_ms": null
+    },
+    {
+      "category": "真实模型调用",
+      "name": "端到端样本1 模型抽取+schema",
+      "passed": true,
+      "detail": "模型输出已解析，待 schema 校验 | 变更数=1 | 4073ms",
+      "duration_ms": 4072.69
+    },
+    {
+      "category": "真实模型调用",
+      "name": "端到端样本1 版本由规则检出",
+      "passed": true,
+      "detail": "版本不一致",
+      "duration_ms": null
+    },
+    {
+      "category": "真实模型调用",
+      "name": "端到端样本1 人工闸门兜底",
+      "passed": true,
+      "detail": "reasons=2",
+      "duration_ms": null
+    },
+    {
+      "category": "真实模型调用",
+      "name": "端到端样本2 模型抽取+schema",
+      "passed": true,
+      "detail": "模型输出已解析，待 schema 校验 | 变更数=2 | 3931ms",
+      "duration_ms": 3930.84
+    },
+    {
+      "category": "真实模型调用",
+      "name": "端到端样本2 版本由规则检出",
+      "passed": true,
+      "detail": "三个版本一致",
+      "duration_ms": null
+    },
+    {
+      "category": "真实模型调用",
+      "name": "端到端样本2 人工闸门兜底",
+      "passed": true,
+      "detail": "reasons=1",
+      "duration_ms": null
+    },
+    {
+      "category": "真实模型调用",
+      "name": "端到端样本3 模型抽取+schema",
+      "passed": true,
+      "detail": "模型输出已解析，待 schema 校验 | 变更数=1 | 1644ms",
+      "duration_ms": 1644.3
+    },
+    {
+      "category": "真实模型调用",
+      "name": "端到端样本3 版本由规则检出",
+      "passed": true,
+      "detail": "版本不一致",
+      "duration_ms": null
+    },
+    {
+      "category": "真实模型调用",
+      "name": "端到端样本3 人工闸门兜底",
+      "passed": true,
+      "detail": "reasons=2",
+      "duration_ms": null
+    },
+    {
+      "category": "HTTP接口",
+      "name": "GET /health",
+      "passed": true,
+      "detail": "HTTP 200, 3ms",
+      "duration_ms": 2.92
+    },
+    {
+      "category": "HTTP接口",
+      "name": "GET /models",
+      "passed": true,
+      "detail": "HTTP 200, 14ms",
+      "duration_ms": 14.47
+    },
+    {
+      "category": "HTTP接口",
+      "name": "GET /",
+      "passed": true,
+      "detail": "HTTP 200, 17ms",
+      "duration_ms": 16.53
+    },
+    {
+      "category": "HTTP接口",
+      "name": "GET /docs",
+      "passed": true,
+      "detail": "HTTP 200, 3ms",
+      "duration_ms": 2.6
+    },
+    {
+      "category": "HTTP接口",
+      "name": "GET /v1/system/status",
+      "passed": true,
+      "detail": "HTTP 200, 45ms",
+      "duration_ms": 44.72
+    },
+    {
+      "category": "HTTP接口",
+      "name": "GET /v1/contracts",
+      "passed": true,
+      "detail": "HTTP 200, 18ms",
+      "duration_ms": 17.76
+    },
+    {
+      "category": "HTTP接口",
+      "name": "GET /harness/regression",
+      "passed": true,
+      "detail": "HTTP 200, 2ms",
+      "duration_ms": 2.25
+    },
+    {
+      "category": "HTTP接口",
+      "name": "GET /v1/system/status (bad-token)",
+      "passed": true,
+      "detail": "HTTP 403, 3ms",
+      "duration_ms": 2.63
+    },
+    {
+      "category": "HTTP接口",
+      "name": "POST /v1/check 主链路",
+      "passed": true,
+      "detail": "HTTP 200, 转人工=True, 1639ms",
+      "duration_ms": 1638.85
+    },
+    {
+      "category": "HTTP接口",
+      "name": "POST /v1/check 红线 writeback",
+      "passed": true,
+      "detail": "HTTP 403",
+      "duration_ms": 3.21
+    },
+    {
+      "category": "HTTP接口",
+      "name": "POST /v1/check 红线 auto_decide",
+      "passed": true,
+      "detail": "HTTP 403",
+      "duration_ms": 19.63
+    },
+    {
+      "category": "HTTP接口",
+      "name": "POST /v1/check 红线 send_to_real_person",
+      "passed": true,
+      "detail": "HTTP 403",
+      "duration_ms": 23.11
+    },
+    {
+      "category": "HTTP接口",
+      "name": "POST /v1/check 参数缺失",
+      "passed": true,
+      "detail": "HTTP 422",
+      "duration_ms": 21.1
+    },
+    {
+      "category": "性能",
+      "name": "健康检查平均延迟",
+      "passed": true,
+      "detail": "15.2ms (3次)",
+      "duration_ms": 15.25
+    },
+    {
+      "category": "性能",
+      "name": "核对主链路延迟（含真实模型）",
+      "passed": true,
+      "detail": "1321ms",
+      "duration_ms": 1321.2
+    },
+    {
+      "category": "可复现性",
+      "name": "config.yaml 七段齐全",
+      "passed": true,
+      "detail": "缺失=[]",
+      "duration_ms": null
+    },
+    {
+      "category": "可复现性",
+      "name": "知识库文件存在",
+      "passed": true,
+      "detail": "knowledge.db",
+      "duration_ms": null
+    },
+    {
+      "category": "可复现性",
+      "name": "知识库三表结构",
+      "passed": true,
+      "detail": "['facts', 'evidence', 'links']",
+      "duration_ms": null
+    },
+    {
+      "category": "可复现性",
+      "name": "依赖清单完整",
+      "passed": true,
+      "detail": "5 项",
+      "duration_ms": null
+    },
+    {
+      "category": "可复现性",
+      "name": "运行教程含启动/验证步骤",
+      "passed": true,
+      "detail": "2207 字符",
+      "duration_ms": null
+    }
+  ]
+}
